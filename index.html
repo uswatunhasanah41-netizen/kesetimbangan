@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Maya — Pergeseran Kesetimbangan Kimia</title>
+
+  <!-- ══ STYLESHEET ══ -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- ══ FAVICON ══ -->
+  <link rel="icon" type="image/png" href="assets/images/icon-splash.png">
+  <!-- ══ SECURITY ══ -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+</head>
+<body>
+<!-- ══ SPLASH SCREEN ══ -->
+<div id="splash">
+  <div class="splash-glow-ring" style="width:340px;height:340px;animation-delay:0s;"></div>
+  <div class="splash-glow-ring" style="width:430px;height:430px;animation-delay:0.5s;"></div>
+  <div class="splash-glow-ring" style="width:520px;height:520px;animation-delay:1s;"></div>
+
+  <div class="splash-logo-wrap" id="splashLogoWrap">
+    <div style="position:relative;">
+      <div class="orbit-ring" style="animation-duration:5s;">
+        <div class="orbit-dot"></div>
+      </div>
+      <div class="orbit-ring" style="animation-duration:7s;animation-direction:reverse;">
+        <div class="orbit-dot" style="background:#a855f7;box-shadow:0 0 10px #a855f7;"></div>
+      </div>
+      <img src="assets/images/icon-splash.png" class="splash-logo-img" alt="Lab Maya Logo">
+    </div>
+
+    <div class="splash-title">LAB MAYA<br>KIMIA</div>
+    <div class="splash-subtitle">Pergeseran Kesetimbangan &middot; SMA Kelas XI</div>
+
+    <div class="splash-loading-zone">
+      <div class="loading-bar-track">
+        <div class="loading-bar-fill" id="loadBar"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;width:100%;align-items:center;">
+        <div class="loading-text" id="loadText">Menginisialisasi sistem...</div>
+        <div class="loading-pct" id="loadPct">0%</div>
+      </div>
+    </div>
+
+    <button id="btnMulai" onclick="startLab()">&#9654; MULAI LAB</button>
+  </div>
+</div>
+
+
+<!-- Background particles -->
+<div id="particles"></div>
+
+<!-- App wrapper -->
+<div id="app">
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="logo-zone">
+      <div class="logo-icon">⚗️</div>
+      <div>
+        <div class="logo-text">CHEM LAB VIRTUAL</div>
+        <div class="logo-sub">SMA · KIMIA KELAS XI</div>
+      </div>
+    </div>
+    <div class="header-center">LAB MAYA · <span>PERGESERAN KESETIMBANGAN</span></div>
+    <div class="header-right">
+      <div class="status-dot"></div>
+      <div class="status-text">SISTEM AKTIF</div>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav id="tabs">
+    <button class="tab-btn active" data-tab="teori">📚 Teori</button>
+    <button class="tab-btn" data-tab="prosedur">🔬 Prosedur</button>
+    <button class="tab-btn" data-tab="simulasi">⚛️ Simulasi</button>
+    <button class="tab-btn" data-tab="lkpd">📝 LKPD</button>
+    <button class="tab-btn" data-tab="pengembang">👨‍💻 Pengembang</button>
+  </nav>
+
+  <!-- CONTENT -->
+  <main id="content">
+
+    <!-- ═══ TEORI ═══ -->
+    <div class="tab-panel active" id="panel-teori">
+      <div class="teori-greeting">
+        👋 <strong>Halo, Sobat Kimia!</strong> Selamat datang di Lab Maya — yuk pelajari bagaimana sistem kesetimbangan bereaksi terhadap perubahan, lalu uji pemahamanmu lewat simulasi interaktif!
+      </div>
+      <div class="teori-row">
+      <div class="teori-left">
+        <div class="card">
+          <div class="card-title">⚖️ Apa itu Kesetimbangan Kimia?</div>
+          <div class="card-body">
+            Kesetimbangan kimia terjadi ketika <strong>laju reaksi maju = laju reaksi balik</strong>, sehingga konsentrasi reaktan dan produk tidak berubah secara makroskopis. Reaksi tetap berlangsung dalam kedua arah, namun dalam keadaan <strong>dinamis</strong>.
+          </div>
+          <div class="arrow-diagram">
+            <div class="reactant-box">N₂ + 3H₂</div>
+            <div class="arrow-both">⇌</div>
+            <div class="product-box">2NH₃</div>
+          </div>
+          <div class="formula-box">
+            Kc = [NH₃]² / ([N₂][H₂]³)
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📐 Azas Le Chatelier</div>
+          <div class="card-body">
+            <strong>Jika suatu sistem kesetimbangan mendapat gangguan (stres)</strong>, sistem akan bergeser ke arah yang mengurangi gangguan tersebut untuk mencapai kesetimbangan baru.
+          </div>
+          <div class="principle-row">
+            <div class="principle-item pi-red">⬅️ MUNDUR<br><small>Kurangi stres kanan</small></div>
+            <div class="principle-item pi-yellow">⚖️ SETIMBANG<br><small>Tidak ada stres</small></div>
+            <div class="principle-item pi-green">➡️ MAJU<br><small>Kurangi stres kiri</small></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📊 Tetapan Kesetimbangan</div>
+          <div class="card-body">
+            Nilai <strong>Kc</strong> (tetapan kesetimbangan konsentrasi) hanya dipengaruhi oleh <strong>suhu</strong>. Perubahan konsentrasi, tekanan, atau penambahan katalis <strong>tidak</strong> mengubah nilai Kc, hanya menggeser posisi kesetimbangan.
+          </div>
+          <div class="formula-box">
+            Kc = [produk]ˣ / [reaktan]ʸ
+          </div>
+        </div>
+      </div>
+
+      <div class="teori-right">
+        <div class="card" style="border-color:rgba(168,85,247,0.3);">
+          <div class="card-title" style="color:var(--purple);">🎯 Tujuan Pembelajaran</div>
+          <div class="card-body">
+            Setelah menyelesaikan lab maya ini, siswa mampu:<br><br>
+            <strong>1.</strong> Menjelaskan azas Le Chatelier<br>
+            <strong>2.</strong> Memprediksi arah pergeseran kesetimbangan<br>
+            <strong>3.</strong> Menganalisis pengaruh suhu, tekanan, volume, dan konsentrasi<br>
+            <strong>4.</strong> Membedakan katalis dengan faktor lainnya
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🔧 Faktor Pergeseran Kesetimbangan</div>
+          <div class="factor-grid">
+            <div class="factor-item">
+              <div class="factor-icon">🧪</div>
+              <div class="factor-name">Konsentrasi</div>
+              <div class="factor-desc">Penambahan reaktan → geser ke produk. Penambahan produk → geser ke reaktan.</div>
+            </div>
+            <div class="factor-item">
+              <div class="factor-icon">🌡️</div>
+              <div class="factor-name">Suhu</div>
+              <div class="factor-desc">Suhu naik → geser ke arah endoterm. Suhu turun → geser ke arah eksoterm.</div>
+            </div>
+            <div class="factor-item">
+              <div class="factor-icon">🔩</div>
+              <div class="factor-name">Tekanan</div>
+              <div class="factor-desc">Tekanan naik → geser ke mol gas lebih kecil. Tekanan turun → sebaliknya.</div>
+            </div>
+            <div class="factor-item">
+              <div class="factor-icon">⚡</div>
+              <div class="factor-name">Katalis</div>
+              <div class="factor-desc">Mempercepat tercapainya kesetimbangan. Tidak menggeser posisi kesetimbangan.</div>
+            </div>
+            <div class="factor-item">
+              <div class="factor-icon">📦</div>
+              <div class="factor-name">Volume</div>
+              <div class="factor-desc">Volume diperkecil → geser ke mol gas lebih kecil. Volume diperbesar → geser ke mol gas lebih besar (berlawanan dengan efek tekanan).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="border-color:rgba(255,215,0,0.3);">
+          <div class="card-title" style="color:var(--yellow);">📌 Poin Penting</div>
+          <div class="card-body">
+            <strong>• Reaksi eksoterm:</strong> melepas kalor (ΔH &lt; 0)<br>
+            <strong>• Reaksi endoterm:</strong> menyerap kalor (ΔH &gt; 0)<br><br>
+            Contoh reaksi Haber-Bosch (eksoterm):<br>
+            N₂(g) + 3H₂(g) ⇌ 2NH₃(g) + 92 kJ<br><br>
+            <strong>Suhu naik</strong> → kesetimbangan bergeser ke kiri (menghasilkan reaktan untuk menyerap panas)<br>
+            <strong>Tekanan naik</strong> → kesetimbangan bergeser ke kanan (4 mol → 2 mol)<br><br>
+            <strong>Volume diperkecil</strong> → setara dengan tekanan naik → geser ke kanan (mol gas kecil)<br>
+            <strong>Volume diperbesar</strong> → setara dengan tekanan turun → geser ke kiri (mol gas besar)
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- ═══ PROSEDUR ═══ -->
+    <div class="tab-panel" id="panel-prosedur">
+      <div class="prosedur-steps">
+        <div class="card" style="margin-bottom:4px;">
+          <div class="card-title">🔬 Reaksi yang Diamati</div>
+          <div class="arrow-diagram">
+            <div class="reactant-box">N₂(g) + 3H₂(g)</div>
+            <div class="arrow-both">⇌</div>
+            <div class="product-box">2NH₃(g)</div>
+            <div style="color:var(--yellow);font-size:13px;margin-left:8px;">ΔH = -92 kJ/mol</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Buka Tab Simulasi</div>
+            <div class="step-desc">Navigasi ke tab "⚛️ Simulasi" untuk memulai percobaan virtual. Amati kondisi awal sistem kesetimbangan.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Amati Kesetimbangan Awal</div>
+            <div class="step-desc">Perhatikan konsentrasi N₂, H₂, dan NH₃ pada kondisi kesetimbangan. Catat nilai awal di tabel LKPD.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Tambah Konsentrasi Reaktan</div>
+            <div class="step-desc">Klik tombol "+ Reaktan (N₂+H₂)". Amati perubahan warna, konsentrasi, dan arah pergeseran. Catat hasilnya.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Naikkan Suhu</div>
+            <div class="step-desc">Klik "🌡️ Naikkan Suhu". Perhatikan perubahan kesetimbangan. Apakah sesuai prediksi untuk reaksi eksoterm?</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">Ubah Tekanan</div>
+            <div class="step-desc">Klik "🔩 Naikkan Tekanan". Amati apakah sistem bergeser ke sisi mol gas lebih kecil (NH₃).</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <div class="step-title">Tambah Katalis</div>
+            <div class="step-desc">Klik "⚡ Tambah Katalis". Perhatikan: posisi kesetimbangan tidak bergeser, namun kecepatan tercapainya kesetimbangan meningkat.</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">7</div>
+          <div class="step-content">
+            <div class="step-title">Isi LKPD & Analisis</div>
+            <div class="step-desc">Kunjungi tab "📝 LKPD" untuk menjawab pertanyaan berdasarkan observasi. Klik "Reset" untuk mengulang dari awal.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prosedur-right">
+        <div class="alat-bahan-card">
+          <div class="ab-title">🧰 Alat & Bahan Virtual</div>
+          <ul class="ab-list">
+            <li><span class="ab-icon">🔬</span> Simulasi reaktor nitrogen + hidrogen</li>
+            <li><span class="ab-icon">🌡️</span> Kontrol suhu (±50°C)</li>
+            <li><span class="ab-icon">🔩</span> Kontrol tekanan sistem</li>
+            <li><span class="ab-icon">⚡</span> Katalis besi (Fe)</li>
+            <li><span class="ab-icon">📊</span> Grafik konsentrasi real-time</li>
+            <li><span class="ab-icon">📋</span> Log perubahan otomatis</li>
+          </ul>
+        </div>
+
+        <div class="safety-card">
+          <div class="safety-title">⚠️ Catatan Keselamatan Virtual</div>
+          <div class="safety-item">🔴 Ini adalah simulasi—tidak ada bahaya nyata</div>
+          <div class="safety-item">🟡 Dalam lab nyata: N₂ & H₂ bertekanan tinggi</div>
+          <div class="safety-item">🟡 NH₃ bersifat toksik & korosif</div>
+          <div class="safety-item">🟢 Gunakan APD lengkap di lab sesungguhnya</div>
+          <div class="safety-item">🟢 Perhatikan ventilasi udara yang cukup</div>
+        </div>
+
+        <div class="card" style="border-color:rgba(0,255,136,0.3);">
+          <div class="card-title" style="color:var(--green);">✅ Hasil yang Diharapkan</div>
+          <div class="card-body" style="font-size:12px;">
+            <strong style="color:var(--green);">+ Reaktan</strong> → NH₃ meningkat (geser kanan)<br><br>
+            <strong style="color:#ff9800);">🌡️ Suhu naik</strong> → NH₃ menurun (geser kiri, eksoterm)<br><br>
+            <strong style="color:var(--yellow);">🔩 Tekanan naik</strong> → NH₃ meningkat (mol ↓)<br><br>
+            <strong style="color:var(--purple);">⚡ Katalis</strong> → Tidak mengubah posisi Keq
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SIMULASI ═══ -->
+    <div class="tab-panel" id="panel-simulasi">
+
+      <!-- Left Controls -->
+      <div class="sim-controls">
+        <div class="ctrl-card">
+          <div class="ctrl-title">🧪 Konsentrasi</div>
+          <button class="ctrl-btn btn-add-react" onclick="simAction('addReactant')">
+            <span>➕</span> Reaktan (N₂+H₂)
+          </button>
+          <button class="ctrl-btn btn-add-prod" onclick="simAction('addProduct')">
+            <span>➕</span> Produk (NH₃)
+          </button>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-title">🌡️ Suhu</div>
+          <button class="ctrl-btn btn-temp-up" onclick="simAction('tempUp')">
+            <span>🔥</span> Naikkan Suhu
+          </button>
+          <button class="ctrl-btn btn-temp-down" onclick="simAction('tempDown')">
+            <span>❄️</span> Turunkan Suhu
+          </button>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-title">🔩 Tekanan</div>
+          <button class="ctrl-btn btn-pressure" onclick="simAction('pressureUp')">
+            <span>⬆️</span> Naikkan Tekanan
+          </button>
+          <button class="ctrl-btn btn-pressure" style="background:rgba(255,215,0,0.08);" onclick="simAction('pressureDown')">
+            <span>⬇️</span> Turunkan Tekanan
+          </button>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-title">📦 Volume</div>
+          <button class="ctrl-btn btn-pressure" onclick="simAction('volumeDown')">
+            <span>🔽</span> Perkecil Volume
+          </button>
+          <button class="ctrl-btn btn-pressure" style="background:rgba(255,215,0,0.08);" onclick="simAction('volumeUp')">
+            <span>🔼</span> Perbesar Volume
+          </button>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-title">⚡ Katalis</div>
+          <button class="ctrl-btn btn-catalyst" onclick="simAction('catalyst')">
+            <span>⚡</span> Tambah Katalis Fe
+          </button>
+        </div>
+        <div class="ctrl-card">
+          <button class="ctrl-btn btn-reset" onclick="simReset()">
+            <span>🔄</span> Reset Simulasi
+          </button>
+        </div>
+      </div>
+
+      <!-- Main sim -->
+      <div class="sim-main">
+        <!-- Reaction equation display -->
+        <div class="rxn-display">
+          <div class="rxn-molecule">
+            <div class="mol-formula">N₂(g)</div>
+            <div class="mol-conc red" id="concN2">1.00</div>
+            <div class="mol-label">mol/L</div>
+          </div>
+          <div style="color:var(--muted);font-size:14px;margin:0 4px;">+</div>
+          <div class="rxn-molecule">
+            <div class="mol-formula">3H₂(g)</div>
+            <div class="mol-conc red" id="concH2">3.00</div>
+            <div class="mol-label">mol/L</div>
+          </div>
+
+          <div class="rxn-arrow-zone">
+            <div class="rxn-arrow" id="rxnArrow">⇌</div>
+            <div class="eq-label" id="eqLabel">SETIMBANG</div>
+          </div>
+
+          <div class="rxn-molecule">
+            <div class="mol-formula">2NH₃(g)</div>
+            <div class="mol-conc green" id="concNH3">2.00</div>
+            <div class="mol-label">mol/L</div>
+          </div>
+
+          <div class="shift-indicator shift-none" id="shiftIndicator">⚖️ SETIMBANG</div>
+        </div>
+
+        <!-- Beaker visualization -->
+        <div class="beaker-zone" style="position:relative;">
+          <canvas id="beakerCanvas" width="480" height="210"></canvas>
+          <div id="atomsContainer" class="atoms-container"></div>
+        </div>
+
+        <!-- Graph -->
+        <div class="graph-zone">
+          <div class="graph-title">📈 Grafik Konsentrasi vs Waktu</div>
+          <canvas id="graphCanvas" width="460" height="95"></canvas>
+        </div>
+      </div>
+
+      <!-- Right status -->
+      <div class="sim-status">
+        <div class="status-card">
+          <div class="ctrl-title">📊 Status Sistem</div>
+          <div class="status-row">
+            <span class="status-key">Suhu</span>
+            <span class="status-val val-yellow" id="statTemp">400°C</span>
+          </div>
+          <div class="status-row">
+            <span class="status-key">Tekanan</span>
+            <span class="status-val val-cyan" id="statPressure">200 atm</span>
+          </div>
+          <div class="status-row">
+            <span class="status-key">Volume</span>
+            <span class="status-val val-cyan" id="statVolume">10 L</span>
+          </div>
+          <div class="status-row">
+            <span class="status-key">Kc</span>
+            <span class="status-val val-purple" id="statKc">0.50</span>
+          </div>
+          <div class="status-row">
+            <span class="status-key">Status</span>
+            <span class="status-val val-green" id="statStatus">SETIMBANG</span>
+          </div>
+          <div class="status-row">
+            <span class="status-key">Katalis</span>
+            <span class="status-val val-purple" id="statCatalyst">–</span>
+          </div>
+          <div style="margin-top:10px;">
+            <div style="font-size:10px;color:var(--muted);margin-bottom:4px;letter-spacing:1px;">SUHU GAUGE</div>
+            <div class="temp-gauge">
+              <div class="gauge-bar" style="flex:1;">
+                <div class="gauge-fill" id="tempGauge" style="width:40%;background:linear-gradient(90deg,#2196f3,#ff9800);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-log">
+          <div class="event-title">📋 Log Kejadian</div>
+          <div class="events-scroll" id="eventLog">
+            <div class="event-item"><span class="ei-icon">🟢</span><span>Sistem dimulai pada kesetimbangan</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ LKPD ═══ -->
+    <div class="tab-panel" id="panel-lkpd">
+      <div class="lkpd-left">
+        <div class="lkpd-section">
+          <div class="lkpd-title">📝 Lembar Kerja Peserta Didik (LKPD)</div>
+          <div style="font-size:10px;color:var(--muted);margin-bottom:4px;">
+            Nama: __________________ | Kelas: ________ | Tanggal: __________
+          </div>
+          <div style="background:var(--cyan-dim);border-left:3px solid var(--cyan);padding:4px 8px;border-radius:4px;font-size:10px;margin-bottom:5px;color:#b0cce0;">
+            📌 Petunjuk: Lakukan simulasi terlebih dahulu di tab Simulasi, kemudian jawab pertanyaan berikut berdasarkan pengamatan Anda.
+          </div>
+
+          <div class="question-item">
+            <div class="q-num">PERTANYAAN 01</div>
+            <div class="q-text">Ketika konsentrasi reaktan N₂ dan H₂ ditambah, ke manakah kesetimbangan bergeser? Jelaskan mengapa!</div>
+            <textarea class="q-input" rows="1" placeholder="Tulis jawabanmu di sini..."></textarea>
+          </div>
+
+          <div class="question-item">
+            <div class="q-num">PERTANYAAN 02</div>
+            <div class="q-text">Reaksi pembentukan NH₃ bersifat eksoterm (ΔH = -92 kJ/mol). Apa yang terjadi ketika suhu dinaikkan?</div>
+            <textarea class="q-input" rows="1" placeholder="Tulis jawabanmu di sini..."></textarea>
+          </div>
+
+          <div class="question-item">
+            <div class="q-num">PERTANYAAN 03</div>
+            <div class="q-text">Ketika tekanan dinaikkan, ke manakah kesetimbangan bergeser? Hubungkan dengan jumlah mol gas reaktan dan produk!</div>
+            <textarea class="q-input" rows="1" placeholder="Tulis jawabanmu di sini..."></textarea>
+          </div>
+
+          <div class="question-item">
+            <div class="q-num">PERTANYAAN 04</div>
+            <div class="q-text">Jika volume wadah reaksi diperkecil, apa yang terjadi pada posisi kesetimbangan? Mengapa hal ini berkaitan dengan perubahan tekanan?</div>
+            <textarea class="q-input" rows="1" placeholder="Tulis jawabanmu di sini..."></textarea>
+          </div>
+
+          <div class="question-item">
+            <div class="q-num">PERTANYAAN 05</div>
+            <div class="q-text">Apakah penambahan katalis Fe mengubah posisi kesetimbangan atau nilai Kc? Mengapa?</div>
+            <textarea class="q-input" rows="1" placeholder="Tulis jawabanmu di sini..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="lkpd-right">
+        <div class="lkpd-section">
+          <div class="lkpd-title">📊 Tabel Pengamatan</div>
+          <table class="table-observe">
+            <thead>
+              <tr>
+                <th>Perlakuan</th>
+                <th>Arah Geser</th>
+                <th>NH₃ (mol/L)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Kondisi awal</td>
+                <td>–</td>
+                <td><input type="text" placeholder="..."></td>
+              </tr>
+              <tr>
+                <td>+ Reaktan</td>
+                <td><input type="text" placeholder="kanan/kiri"></td>
+                <td><input type="text" placeholder="..."></td>
+              </tr>
+              <tr>
+                <td>+ Produk</td>
+                <td><input type="text" placeholder="kanan/kiri"></td>
+                <td><input type="text" placeholder="..."></td>
+              </tr>
+              <tr>
+                <td>Suhu naik</td>
+                <td><input type="text" placeholder="kanan/kiri"></td>
+                <td><input type="text" placeholder="..."></td>
+              </tr>
+              <tr>
+                <td>Suhu turun</td>
+                <td><input type="text" placeholder="kanan/kiri"></td>
+                <td><input type="text" placeholder="..."></td>
+              </tr>
+              <tr>
+                <td>Tekanan naik</td>
+                <td><input type="text" placeholder="kanan/kiri"></td>
+                <td><input type="text" placeholder="..."></td>
+              </tr>
+              <tr>
+                <td>Volume diperkecil</td>
+                <td><input type="text" placeholder="kanan/kiri"></td>
+                <td><input type="text" placeholder="..."></td>
+              </tr>
+              <tr>
+                <td>Volume diperbesar</td>
+                <td><input type="text" placeholder="kanan/kiri"></td>
+                <td><input type="text" placeholder="..."></td>
+              </tr>
+              <tr>
+                <td>+ Katalis</td>
+                <td><input type="text" placeholder="kanan/kiri"></td>
+                <td><input type="text" placeholder="..."></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lkpd-section">
+          <div class="lkpd-title">🧠 Soal Pilihan Ganda</div>
+          <div id="quizContainer"></div>
+          <button class="btn-submit-lkpd" onclick="submitQuiz()" id="quizBtn">PERIKSA JAWABAN</button>
+          <div id="nilaiBox" style="display:none;" class="nilai-display">
+            <div class="nilai-num" id="nilaiNum">-</div>
+            <div class="nilai-label">SKOR AKHIR ANDA</div>
+            <div id="nilaiMsg" style="font-size:12px;color:var(--muted);margin-top:6px;"></div>
+          </div>
+        </div>
+
+        <div class="lkpd-section" style="border-color:rgba(0,255,136,0.3);">
+          <div class="lkpd-title" style="color:var(--green);">💡 Kesimpulan</div>
+          <textarea class="q-input" rows="2" placeholder="Tuliskan kesimpulan dari percobaan virtual yang telah kamu lakukan..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PENGEMBANG ═══ -->
+    <div class="tab-panel" id="panel-pengembang">
+      <div class="dev-left">
+        <div class="dev-profile">
+          <div class="dev-photo-wrap">
+            <div class="dev-photo-ring"></div>
+            <div class="dev-photo-img">
+              <img src="assets/images/foto-pengembang.png" alt="Uswatun Hasanah">
+            </div>
+            <div class="dev-badge-glow">👩‍🏫 GURU KIMIA</div>
+          </div>
+          <div class="dev-name">USWATUN HASANAH, S.Pd.</div>
+          <div class="dev-role">Pengembang Lab Maya Kimia SMA</div>
+          <div class="dev-desc">
+            Pendidik Kimia yang berdedikasi dalam menciptakan media pembelajaran inovatif berbasis teknologi. Lab maya ini dirancang untuk memudahkan siswa SMA memahami konsep pergeseran kesetimbangan melalui simulasi interaktif yang menyenangkan.
+          </div>
+        </div>
+      </div>
+
+      <div class="dev-right">
+        <div class="dev-info-card">
+          <div class="dev-info-title">🎯 Kompetensi yang Dikembangkan</div>
+          <div class="dev-info-row">
+            <span class="dev-info-key">CP</span>
+            <span class="dev-info-val">Peserta didik mampu menganalisis pergeseran kesetimbangan menggunakan azas Le Chatelier</span>
+          </div>
+          <div class="dev-info-row">
+            <span class="dev-info-key">ATP</span>
+            <span class="dev-info-val">Mendeskripsikan, memprediksi, dan menganalisis pergeseran kesetimbangan</span>
+          </div>
+          <div class="dev-info-row">
+            <span class="dev-info-key">Profil Pelajar</span>
+            <span class="dev-info-val">Bernalar kritis, Mandiri, Kreatif</span>
+          </div>
+        </div>
+
+        <div class="dev-info-card">
+          <div class="dev-info-title">⚙️ Teknologi yang Digunakan</div>
+          <div style="margin-top:4px;">
+            <span class="tech-badge">HTML5</span>
+            <span class="tech-badge">CSS3</span>
+            <span class="tech-badge">JavaScript ES6+</span>
+            <span class="tech-badge">Canvas API</span>
+            <span class="tech-badge">Web Audio API</span>
+            <span class="tech-badge">Google Fonts</span>
+          </div>
+          <div style="margin-top:10px;font-size:12px;color:var(--muted);">
+            Dibangun tanpa framework eksternal — murni HTML/CSS/JS untuk kompatibilitas maksimal di semua browser sekolah.
+          </div>
+        </div>
+
+        <div class="dev-info-card">
+          <div class="dev-info-title">🏫 Panduan Penggunaan Guru</div>
+          <div class="dev-info-row">
+            <span class="dev-info-key">Durasi</span>
+            <span class="dev-info-val">2 × 45 menit (1 pertemuan)</span>
+          </div>
+          <div class="dev-info-row">
+            <span class="dev-info-key">Metode</span>
+            <span class="dev-info-val">Discovery Learning + Inkuiri Terbimbing</span>
+          </div>
+          <div class="dev-info-row">
+            <span class="dev-info-key">Perangkat</span>
+            <span class="dev-info-val">PC / Laptop / Tablet (layar min. 10")</span>
+          </div>
+          <div class="dev-info-row">
+            <span class="dev-info-key">Lisensi</span>
+            <span class="dev-info-val">CC BY-NC-SA 4.0 — Bebas untuk pendidikan</span>
+          </div>
+        </div>
+
+        <div class="dev-info-card" style="border-color:rgba(0,212,255,0.3);">
+          <div class="dev-info-title" style="color:var(--cyan);">📞 Kontak & Dukungan</div>
+          <div class="dev-info-row">
+            <span class="dev-info-key">Email</span>
+            <span class="dev-info-val"><a href="#">chemlab@edu.id</a></span>
+          </div>
+          <div class="dev-info-row">
+            <span class="dev-info-key">Website</span>
+            <span class="dev-info-val"><a href="#">www.labmayakimia.id</a></span>
+          </div>
+          <div class="dev-info-row">
+            <span class="dev-info-key">Dibuat dengan</span>
+            <span class="dev-info-val">❤️ untuk pendidikan Indonesia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+  <!-- ══ JAVASCRIPT ══ -->
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
